@@ -1,3 +1,5 @@
+import { loadDashboardDocument } from "./dashboard-firestore.js";
+
 const root = document.querySelector(".plc-page");
 
 if (root) {
@@ -377,9 +379,7 @@ if (root) {
     status.textContent = "Loading the PLC directory…";
     directoryView.setAttribute("aria-busy", "true");
     try {
-      const response = await fetch("assets/data/plc-data.json", { cache: "no-store" });
-      if (!response.ok) throw new Error(`The directory data could not be loaded (HTTP ${response.status}).`);
-      const payload = await response.json();
+      const payload = await loadDashboardDocument("plcRecords", "current");
       if (!payload || !Array.isArray(payload.departments)) throw new Error("The directory data has an unexpected format.");
 
       departments = payload.departments

@@ -1,3 +1,5 @@
+import { loadDashboardCollection, loadDashboardDocument } from "./dashboard-firestore.js";
+
 (() => {
   const root = document.querySelector("#annual-exam-content");
   if (!root) return;
@@ -7,9 +9,10 @@
   const rowList = rows => rows.map(row => `<tr>${row.map(cell).join("")}</tr>`).join("");
   const table = (headers, rows, label) => `<div class="annual-table-wrap"><table aria-label="${escape(label)}"><thead><tr>${headers.map(h => `<th scope="col">${escape(h)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
   const card = (title, content) => `<section class="annual-card"><h3>${escape(title)}</h3>${content}</section>`;
-  fetch("assets/data/annual-exam-2026.json")
-    .then(response => { if (!response.ok) throw new Error(`Data request failed (${response.status})`); return response.json(); })
-    .then(data => {
+  loadDashboardDocument("annualExamInfo", "2026")
+    .then(async data => {
+      const dutyRecords = await loadDashboardCollection("annualExamDuties", "sourceOrder");
+      data.invigilation.duties = dutyRecords.map(({ sourceOrder, ...duty }) => duty);
       const timeline = data.timeline.events;
       root.querySelector("[data-annual-timeline]").innerHTML = `<ol class="annual-timeline-list" aria-label="Annual examination timeline">${timeline.map(x => `<li class="annual-timeline-item"><time>${escape(x.date)}</time><div><h3>${escape(x.event)}</h3><p>Duration: ${escape(x.duration)}</p></div></li>`).join("")}</ol>`;
       root.querySelector("[data-annual-timeline-note]").innerHTML = [...data.timeline.notes.map(n => `<p>${escape(n)}</p>`), `<p class="annual-source-note">${escape(data.timeline.asteriskNote)}</p>`].join("");

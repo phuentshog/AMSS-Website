@@ -1,0 +1,428 @@
+body.staff-dashboard-page[data-auth-state="checking"] {
+  visibility: hidden;
+}
+
+.staff-auth-failure {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--ink);
+  text-align: center;
+  visibility: visible;
+}
+
+.staff-auth-failure[hidden] {
+  display: none;
+}
+
+.staff-auth-failure a {
+  color: inherit;
+  font-weight: 700;
+}
+
+.staff-auth-controls {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.staff-auth-controls[hidden] {
+  display: none;
+}
+
+.staff-profile-header-name {
+  max-width: min(30ch, 32vw);
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.staff-profile-trigger {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.staff-profile-trigger:hover,
+.staff-profile-trigger[aria-expanded="true"] {
+  border-color: var(--saf);
+  background: var(--saf-s);
+}
+
+.staff-profile-trigger svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.staff-profile-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  right: 0;
+  display: grid;
+  width: min(260px, calc(100vw - 24px));
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, .16);
+}
+
+.staff-profile-menu[hidden] {
+  display: none;
+}
+
+.staff-profile-menu-label {
+  overflow: hidden;
+  margin: 0;
+  padding: 8px 10px 6px;
+  color: var(--mut);
+  font-size: 12px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.staff-profile-menu-email {
+  overflow-wrap: anywhere;
+  margin: 0 10px 4px;
+  padding: 0 0 9px;
+  border-bottom: 1px solid var(--line);
+  color: var(--mut);
+  font-size: 12px;
+}
+
+.staff-profile-menu button,
+.staff-profile-menu a {
+  display: block;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.staff-profile-menu button:hover,
+.staff-profile-menu a:hover {
+  background: var(--saf-s);
+}
+
+.staff-profile-dialog {
+  width: min(100% - 32px, 480px);
+  max-height: min(90vh, 720px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 24px 80px rgba(15, 23, 42, .25);
+}
+
+.staff-profile-dialog::backdrop {
+  background: rgba(15, 23, 42, .55);
+}
+
+.staff-profile-dialog[open] {
+  display: block;
+}
+
+.staff-profile-dialog-content {
+  display: grid;
+  gap: 16px;
+  padding: clamp(20px, 5vw, 32px);
+}
+
+.staff-profile-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.staff-profile-dialog-header h2 {
+  margin: 0;
+  font: 600 26px/1.15 "Newsreader", Georgia, serif;
+}
+
+.staff-profile-close {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.staff-profile-email {
+  overflow-wrap: anywhere;
+  margin: 0;
+  color: var(--mut);
+}
+
+.staff-profile-form {
+  display: grid;
+  gap: 14px;
+}
+
+.staff-profile-form input {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}
+
+.staff-profile-message {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--mut);
+  font-size: 14px;
+}
+
+.staff-auth-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.staff-auth-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.staff-auth-field {
+  display: grid;
+  gap: 6px;
+  color: var(--color-primary-dark);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.staff-auth-field input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #cbd2dc;
+  border-radius: 6px;
+  background: #fff;
+  color: #17243a;
+  font: inherit;
+}
+
+.staff-auth-submit {
+  min-height: 46px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--color-primary-dark);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.staff-auth-submit:disabled {
+  cursor: wait;
+  opacity: .7;
+}
+
+.staff-auth-message {
+  min-height: 1.5em;
+  margin: 14px 0 0;
+  color: var(--color-primary-dark);
+  font-size: 14px;
+}
+
+.staff-auth-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 18px;
+}
+
+.staff-auth-actions button,
+.staff-auth-actions a {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary-dark);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.staff-password-card {
+  max-width: 720px;
+  margin: 20px auto;
+  padding: clamp(20px, 4vw, 32px);
+}
+
+.staff-password-card .staff-auth-field {
+  color: var(--ink);
+}
+
+.staff-password-card .staff-auth-field input {
+  border-color: var(--line);
+  background: var(--card);
+  color: var(--ink);
+}
+
+.staff-password-card .staff-auth-message {
+  color: var(--ink);
+}
+
+.staff-password-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.staff-password-card .staff-auth-submit,
+.staff-password-cancel {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.staff-password-card .staff-auth-submit {
+  border-color: var(--saf);
+  background: var(--saf);
+  color: #fff;
+}
+
+.staff-password-cancel {
+  background: var(--card);
+  color: var(--ink);
+}
+
+.staff-auth-panel[hidden] {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .top {
+    flex-wrap: wrap;
+  }
+
+  .staff-auth-controls {
+    order: 4;
+    width: auto;
+  }
+
+  .staff-profile-header-name {
+    max-width: min(34vw, 22ch);
+  }
+
+  .staff-profile-menu {
+    right: 0;
+  }
+}
+
+:root[data-theme="dark"] .staff-auth-field {
+  color: #e7edf5;
+}
+
+:root[data-theme="dark"] .staff-auth-field input {
+  border-color: #465363;
+  background: #1b222c;
+  color: #e7edf5;
+}
+
+:root[data-theme="dark"] .staff-auth-message {
+  color: #e7edf5;
+}
+
+:root[data-password-mode="true"] {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --ink: #1e293b;
+  --mut: #64748b;
+  --line: #e2e8f0;
+  --ind: #2563eb;
+}
+
+:root[data-password-mode="true"][data-theme="dark"] {
+  --bg: #1c2026;
+  --card: #252b33;
+  --ink: #edf1f6;
+  --mut: #b9c2ce;
+  --line: #3c4652;
+  --ind: #d8958c;
+}
+
+:root[data-password-mode="true"] body.portal-page {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+:root[data-password-mode="true"] .portal-header,
+:root[data-password-mode="true"] .portal-notice-card,
+:root[data-password-mode="true"] .portal-footer {
+  border-color: var(--line);
+  background: var(--card);
+  color: var(--ink);
+}
+
+:root[data-password-mode="true"] .portal-notice-card h1,
+:root[data-password-mode="true"] .portal-notice-lead,
+:root[data-password-mode="true"] .portal-back-link,
+:root[data-password-mode="true"] .portal-footer,
+:root[data-password-mode="true"] .staff-auth-field,
+:root[data-password-mode="true"] .staff-auth-message,
+:root[data-password-mode="true"] .staff-auth-actions a {
+  color: var(--ink);
+}
+
+:root[data-password-mode="true"] .staff-auth-field input {
+  border-color: var(--line);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+:root[data-password-mode="true"] .staff-auth-submit {
+  background: var(--ind);
+}

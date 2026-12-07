@@ -584,8 +584,7 @@ window.AMSS_STAFF_DIRECTORY = {
             "Adult Leader",
             "Head of Department",
             "Class Teacher of class IV B",
-            "House Master of Tsundue House",
-            "DIBELs focal"
+            "House Master of Tsundue House"
           ]
         }
       ],
@@ -603,8 +602,7 @@ window.AMSS_STAFF_DIRECTORY = {
         "Adult Leader",
         "Head of Department",
         "Class Teacher of class IV B",
-        "House Master of Tsundue House",
-        "DIBELs focal"
+        "House Master of Tsundue House"
       ],
       "primaryGroup": "academic-board"
     },

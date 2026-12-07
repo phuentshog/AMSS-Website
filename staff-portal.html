@@ -6,12 +6,22 @@
   <meta name="theme-color" content="#14233f">
   <meta name="robots" content="noindex, nofollow">
   <title>Staff Login | Arekha Middle Secondary School</title>
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem("amss-public-theme")==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+  <script>try{const isPasswordMode=new URLSearchParams(location.search).get("mode")==="password";document.documentElement.dataset.passwordMode=String(isPasswordMode);const themeKey=isPasswordMode?"amss-dashboard-theme":"amss-public-theme";document.documentElement.dataset.theme=localStorage.getItem(themeKey)==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+  <script>
+    window.setTimeout(() => {
+      const loading = document.getElementById("staff-auth-loading");
+      if (loading && !loading.hidden) {
+        loading.textContent = "Sign-in could not be loaded. Check your connection and reload this page.";
+      }
+    }, 15000);
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/staff-auth.css">
   <script src="assets/js/script.js" defer></script>
+  <script type="module" src="assets/js/staff-portal-auth.js"></script>
 </head>
 <body class="portal-page" id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -26,8 +36,54 @@
     <section class="portal-notice-card" aria-labelledby="portal-title">
       <p class="eyebrow">For school staff</p>
       <h1 id="portal-title">Staff Login</h1>
-      <p class="portal-notice-lead">Staff sign-in is currently unavailable on this website. Please contact the school for access information.</p>
-      <a class="portal-notice-link" href="index.html">Return to the school website</a>
+      <p class="portal-notice-lead">Sign in with the email address and temporary password provided by the school.</p>
+      <p id="staff-auth-loading" class="staff-auth-message" role="status">Checking your sign-in…</p>
+      <div id="staff-signed-in-controls" hidden>
+        <p>You are signed in as <strong id="staff-account-email"></strong>.</p>
+        <button class="staff-auth-submit" id="staff-sign-out" type="button">Sign out</button>
+      </div>
+      <section id="staff-login-panel" class="staff-auth-panel" aria-label="Teacher sign in" hidden>
+        <form id="staff-login-form" class="staff-auth-form">
+          <label class="staff-auth-field" for="staff-login-email">Email address
+            <input id="staff-login-email" name="email" type="email" autocomplete="username" required>
+          </label>
+          <label class="staff-auth-field" for="staff-login-password">Password
+            <input id="staff-login-password" name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <button class="staff-auth-submit" type="submit">Sign in</button>
+        </form>
+        <div class="staff-auth-actions">
+          <button id="show-reset-form" type="button">Forgot password?</button>
+          <a href="index.html">Return to the school website</a>
+        </div>
+      </section>
+      <section id="staff-reset-panel" class="staff-auth-panel" aria-label="Reset password" hidden>
+        <p class="portal-notice-lead">Enter your teacher account email. If an account exists, Firebase will email a secure password reset link.</p>
+        <form id="staff-reset-form" class="staff-auth-form">
+          <label class="staff-auth-field" for="staff-reset-email">Email address
+            <input id="staff-reset-email" name="email" type="email" autocomplete="email" required>
+          </label>
+          <button class="staff-auth-submit" type="submit">Send reset email</button>
+        </form>
+        <div class="staff-auth-actions"><button data-show-login type="button">Back to sign in</button></div>
+      </section>
+      <section id="staff-password-panel" class="staff-auth-panel" aria-label="Change password" hidden>
+        <p class="portal-notice-lead">Confirm your current password, then choose a new password.</p>
+        <form id="staff-password-form" class="staff-auth-form">
+          <label class="staff-auth-field" for="staff-current-password">Current password
+            <input id="staff-current-password" name="currentPassword" type="password" autocomplete="current-password" required>
+          </label>
+          <label class="staff-auth-field" for="staff-new-password">New password
+            <input id="staff-new-password" name="newPassword" type="password" autocomplete="new-password" minlength="6" required>
+          </label>
+          <label class="staff-auth-field" for="staff-confirm-password">Confirm new password
+            <input id="staff-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="6" required>
+          </label>
+          <button class="staff-auth-submit" type="submit">Change password</button>
+        </form>
+        <div class="staff-auth-actions"><a href="AMSS%20Staff%20Dashboard.html">Back to dashboard</a></div>
+      </section>
+      <p id="staff-auth-message" class="staff-auth-message" role="status" aria-live="polite"></p>
     </section>
   </main>
   <footer class="portal-footer"><span>© <span id="current-year">2026</span> Arekha Middle Secondary School</span></footer>

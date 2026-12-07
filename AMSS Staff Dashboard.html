@@ -7,7 +7,6 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("amss-dashboard-theme")==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Source+Sans+3:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="assets/css/plc.css">
-<link rel="stylesheet" href="assets/css/dibels-dashboard.css">
 <link rel="stylesheet" href="assets/css/academic-dashboard.css">
 <style>
 :root{color-scheme:light;--bg:#f8fafc;--card:#fff;--ink:#1e293b;--mut:#64748b;--line:#e2e8f0;--ind:#2563eb;--ind2:#fff;--saf:#2563eb;--saf-s:#eff6ff;--sky:#f8fafc;--on:#fff;
@@ -42,12 +41,12 @@ body.staff-dashboard-page>header{position:static;z-index:auto;background:var(--i
 :root[data-theme="dark"] .academic-diff-value.is-positive,:root[data-theme="dark"] .academic-diff-legend span:last-child{color:#a8dfb8}
 :root[data-theme="dark"] .academic-svg-target-label{fill:#ead08e;stroke:#252b33;stroke-width:2px;stroke-linejoin:round}
 :root[data-theme="dark"] .academic-svg-data-label--inside{stroke:#455d4b;stroke-width:1px}
-:root[data-theme="dark"] .dibels-composite-card,:root[data-theme="dark"] .dibels-student-card{color:var(--ink);background:var(--card);border-color:var(--line)}
-:root[data-theme="dark"] .dibels-composite-range-note{color:var(--ink);background:#393126;border-color:var(--saf)}
-:root[data-theme="dark"] .dibels-composite-scale-value{fill:#f2b0a6;stroke:var(--card)}
-:root[data-theme="dark"] .dibels-qflag--error{color:#ffc0ba;background:#432c2a;border-color:#a65044}
-:root[data-theme="dark"] .dibels-table tbody tr:nth-child(even){background:#20262e}
-:root[data-theme="dark"] .academic-filter select,:root[data-theme="dark"] .academic-filter input,:root[data-theme="dark"] .dibels-filters select,:root[data-theme="dark"] .dibels-search-input{color:var(--ink);background:#20262e;border-color:var(--line)}
+
+
+
+
+
+
 @media(max-width:600px){.top{gap:8px;padding-inline:10px}.dashboard-theme-toggle{width:38px;height:38px;flex-basis:38px}.top .brand{gap:7px}.brand-school-logo{width:38px;height:38px;flex-basis:38px}.top .brand b{font-size:15px}}
 .brand{display:flex;gap:12px;align-items:center;text-decoration:none}
 .brand-school-logo{display:block;width:44px;height:44px;flex:0 0 44px;object-fit:contain;border-radius:50%}
@@ -176,7 +175,7 @@ footer{max-width:1280px;margin:auto;padding:0 24px 110px;color:var(--mut);font-s
 @media(min-width:981px){body.staff-dashboard-page .tabs{top:16px}}
 /* Workspace navigation now sits below the school header. */
 .shell{display:block;max-width:1380px;padding:16px 24px 0}
-.dashboard-nav{position:relative;z-index:20;top:auto;display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;overflow:visible;overscroll-behavior-inline:contain;scrollbar-width:thin;white-space:nowrap}
+.dashboard-nav{position:relative;z-index:20;top:auto;display:flex;flex-wrap:wrap;align-items:stretch;column-gap:6px;row-gap:3px;overflow:visible;overscroll-behavior-inline:contain;scrollbar-width:thin;white-space:nowrap}
 .dashboard-nav h2,.dashboard-nav p{display:none}
 .dashboard-nav a{flex:0 0 auto;min-height:48px;padding:10px 12px}
 .dashboard-nav a[aria-current="page"]{box-shadow:inset 0 -3px 0 var(--saf)}
@@ -187,6 +186,20 @@ footer{max-width:1280px;margin:auto;padding:0 24px 110px;color:var(--mut);font-s
 .dashboard-nav-menu-toggle[aria-expanded=true] .menu-chevron{transform:rotate(180deg)}
 .dashboard-nav a:focus-visible,.dashboard-nav-menu-toggle:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
 .dashboard-nav-group{position:relative;flex:0 0 auto;align-self:stretch;display:flex;align-items:stretch}
+
+.dashboard-nav-category{position:relative;flex:0 0 auto;align-self:stretch;display:flex;align-items:stretch}
+.dashboard-nav-category-trigger{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);font-size:15px;font-weight:600;line-height:1.25;font-family:inherit;cursor:pointer}
+.dashboard-nav-category-trigger:hover,.dashboard-nav-category-trigger:focus-visible,.dashboard-nav-category-trigger[aria-expanded=true]{background:var(--saf-s);color:var(--ind)}
+.dashboard-nav-category-trigger[aria-disabled=true]{cursor:not-allowed;opacity:.7}
+.dashboard-nav-category-menu{min-width:250px}
+.dashboard-nav-category-menu .dashboard-nav-group{display:grid;align-items:stretch}
+.dashboard-nav-category-menu .dashboard-nav-group>a{min-height:44px;padding:10px 14px;border-radius:8px}
+.dashboard-nav-category-menu .dashboard-nav-group>a:hover{background:var(--saf-s);color:var(--ind)}
+.dashboard-nav-category-menu .dashboard-nav-group>a[aria-current=page]{background:var(--saf-s);color:var(--ind);box-shadow:inset 3px 0 0 var(--saf)}
+.dashboard-nav-category-menu .dashboard-nav-submenu{position:static;min-width:0;max-width:100%;margin:2px 0 2px 12px;padding:5px;border-radius:10px;box-shadow:none;animation:academic-menu-in .16s ease-out both}
+.dashboard-nav-category-menu .dashboard-nav-submenu::before{display:none}
+.dashboard-nav-category-menu .dashboard-nav-submenu.nested{position:static}
+.dashboard-nav-category-trigger:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
 .dashboard-nav-group>a[aria-expanded=true]{background:var(--saf-s);color:var(--ind)}
 .dashboard-nav-submenu{position:absolute;z-index:12;top:100%;left:0;display:grid;gap:3px;min-width:220px;max-width:calc(100vw - 24px);padding:7px;border:1px solid var(--line);border-radius:0 0 12px 12px;background:var(--card);box-shadow:0 12px 28px rgba(30,41,59,.14);animation:academic-menu-in .16s ease-out both}
 .dashboard-nav-submenu::before{content:"";position:absolute;left:0;right:0;top:-7px;height:8px}
@@ -202,9 +215,9 @@ footer{max-width:1280px;margin:auto;padding:0 24px 110px;color:var(--mut);font-s
 .academic-nav-trigger,.academic-nav-link{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:16px;font-weight:600;line-height:1.3;font-family:inherit;cursor:pointer;white-space:nowrap;transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease}
 .academic-nav-trigger:hover,.academic-nav-link:hover{border-color:var(--saf);background:var(--saf-s);color:var(--ind)}
 .academic-nav-trigger.is-current,.academic-nav-link.is-current,.academic-nav-trigger[aria-current=location],.academic-nav-trigger[aria-current=page],.academic-nav-link[aria-current=page]{background:var(--ind);border-color:var(--ind);color:#fff}
-#academic-dibels-link.is-current,#academic-dibels-link[aria-current="page"]{background:var(--ind);border-color:var(--ind);color:#fff}
-body.staff-dashboard-page[data-academic-view="dibels"] #academic-dibels-link,body.staff-dashboard-page[data-academic-view="exam"] #academic-exam-trigger{background:var(--ind);border-color:var(--ind);color:#fff}
-.academic-nav[data-active-view="exam"] #academic-exam-trigger,.academic-nav[data-active-view="dibels"] #academic-dibels-link{background:var(--ind);border-color:var(--ind);color:#fff}
+
+
+
 .academic-nav-trigger[aria-expanded=true] .academic-nav-chevron{transform:rotate(180deg)}
 .academic-nav-chevron{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s ease}
 .academic-nav-dropdown{position:absolute;z-index:8;top:100%;left:0;min-width:180px;max-width:calc(100vw - 24px);display:grid;gap:4px;padding:7px;border:1px solid var(--line);border-radius:0 0 14px 14px;background:var(--card);box-shadow:0 10px 28px rgba(30,41,59,.14);animation:academic-menu-in .16s ease-out both}
@@ -214,28 +227,69 @@ body.staff-dashboard-page[data-academic-view="dibels"] #academic-dibels-link,bod
 .academic-nav-link{width:100%;justify-content:flex-start;border:0;border-radius:9px;padding-inline:12px;text-align:left}
 .academic-nav-group:focus-within .academic-nav-trigger:not([aria-current=location]){border-color:var(--saf)}
 .academic-nav :focus-visible{outline:3px solid var(--saf);outline-offset:2px}
-.academic-dibels-panel[hidden],#academic-exam-panel[hidden]{display:none!important}
+
 .academic-placeholder{margin-top:18px;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:16px}
 .academic-placeholder h1{font-size:clamp(28px,4vw,38px);margin-bottom:10px}
 :root[data-theme="dark"] .plc-page .plc-search-input::placeholder{color:#b9c2ce;opacity:1}
-:root:not([data-theme="dark"]) .dibels-composite-card,:root:not([data-theme="dark"]) .dibels-student-card{background:#fff}
-:root:not([data-theme="dark"]) .dibels-composite-range-note{background:#eff6ff;border-color:#2563eb;color:#1e293b}
-@media(max-width:980px){.shell{padding:12px 14px 0}.dashboard-nav{display:grid;gap:5px;overflow:visible;white-space:normal;padding:8px;border-radius:14px}.dashboard-nav-menu-toggle{display:flex}.dashboard-nav.is-collapsed .dashboard-nav-links{display:none!important}.dashboard-nav.is-open .dashboard-nav-links{display:grid!important;gap:3px}.dashboard-nav a{min-height:46px;padding:10px 12px}.dashboard-nav-group{display:grid;align-items:stretch}.dashboard-nav-submenu,.dashboard-nav-submenu.nested{position:static;max-width:100%;min-width:0;margin:2px 0 2px 12px;padding:5px;border-radius:10px;box-shadow:none;animation:academic-menu-in .16s ease-out both}.dashboard-nav-submenu::before{display:none}.dashboard-nav-subgroup{min-width:0}.top>a.ib.hm{display:flex}.academic-nav{flex-wrap:wrap}.academic-nav-group{position:relative}.academic-nav-dropdown{min-width:min(220px,calc(100vw - 28px))}}
-@media(max-width:600px){.shell{padding-inline:10px}.dashboard-nav{gap:3px}.dashboard-nav a{font-size:14px;padding:9px 10px}.academic-nav{gap:7px}.academic-nav-trigger,.academic-nav-link{padding-inline:14px;font-size:14px}.academic-nav-dropdown{min-width:170px}}
+
+
+@media(max-width:980px){.dashboard-nav-category{display:grid;align-items:stretch}.dashboard-nav-category-trigger{justify-content:space-between;width:100%;text-align:left}.dashboard-nav-category-menu{position:static;min-width:0;max-width:100%;margin:2px 0 2px 12px;padding:5px;border-radius:10px;box-shadow:none;animation:academic-menu-in .16s ease-out both}.dashboard-nav-category-menu::before{display:none}.shell{padding:12px 14px 0}.dashboard-nav{display:grid;gap:4px;overflow:visible;white-space:normal;padding:8px;border-radius:14px}.dashboard-nav-menu-toggle{display:flex}.dashboard-nav.is-collapsed .dashboard-nav-links{display:none!important}.dashboard-nav.is-open .dashboard-nav-links{display:grid!important;gap:3px}.dashboard-nav a{min-height:46px;padding:10px 12px}.dashboard-nav-group{display:grid;align-items:stretch}.dashboard-nav-submenu,.dashboard-nav-submenu.nested{position:static;max-width:100%;min-width:0;margin:2px 0 2px 12px;padding:5px;border-radius:10px;box-shadow:none;animation:academic-menu-in .16s ease-out both}.dashboard-nav-submenu::before{display:none}.dashboard-nav-subgroup{min-width:0}.top>a.ib.hm{display:flex}.academic-nav{flex-wrap:wrap}.academic-nav-group{position:relative}.academic-nav-dropdown{min-width:min(220px,calc(100vw - 28px))}}
+@media(max-width:600px){.shell{padding-inline:10px}.dashboard-nav{column-gap:3px;row-gap:3px}.dashboard-nav a{font-size:14px;padding:9px 10px}.dashboard-nav-category-trigger{font-size:14px}.academic-nav{gap:7px}.academic-nav-trigger,.academic-nav-link{padding-inline:14px;font-size:14px}.academic-nav-dropdown{min-width:170px}}
 </style>
 <link rel="stylesheet" href="assets/css/plc-dashboard.css">
 <link rel="stylesheet" href="assets/css/annual-exam-dashboard.css">
+<link rel="stylesheet" href="assets/css/staff-auth.css">
+<script>
+window.setTimeout(() => {
+  const body = document.body;
+  const failure = document.getElementById("staff-auth-failure");
+  if (body?.dataset.authState === "checking" && failure) failure.hidden = false;
+}, 15000);
+</script>
 </head>
-<body class="staff-dashboard-page">
+<body class="staff-dashboard-page" data-auth-state="checking">
+<div class="staff-auth-failure" id="staff-auth-failure" role="alert" hidden>
+ <p>Sign-in could not be checked. <a href="staff-portal.html">Open staff sign-in</a> and try again.</p>
+</div>
 <a class="skip" href="#main-content">Skip to content</a>
 <header>
  <div class="top">
   <a class="brand" href="index.html"><img class="brand-school-logo" src="assets/images/brand/school%20logo.jpg" alt="Arekha Middle Secondary School logo"><span><b>Arekha Middle Secondary School</b><small>AMSS STAFF PORTAL</small></span></a>
   <div class="sp"></div>
+  <div class="staff-auth-controls" id="staff-auth-controls" hidden>
+   <span class="staff-profile-header-name" id="staff-profile-header-name">Add your name</span>
+   <button class="staff-profile-trigger" id="staff-profile-trigger" type="button" aria-label="My Profile" aria-haspopup="true" aria-expanded="false" aria-controls="staff-profile-menu" title="My Profile">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>
+   </button>
+   <div class="staff-profile-menu" id="staff-profile-menu" role="menu" aria-label="My Profile" hidden>
+    <p class="staff-profile-menu-label" id="staff-profile-display-name">My Profile</p>
+    <button id="open-staff-profile" type="button" role="menuitem">My Profile</button>
+    <p class="staff-profile-menu-email" id="staff-profile-menu-email" role="none" aria-label="Registered email"></p>
+    <button id="open-staff-password" type="button" role="menuitem">Change Password</button>
+    <button id="staff-auth-logout" type="button" role="menuitem">Sign Out</button>
+   </div>
+   <span class="staff-auth-status" id="staff-auth-status" role="status" aria-live="polite"></span>
+  </div>
   <button class="dashboard-theme-toggle" id="dashboard-theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"></path></svg></button>
   <a class="ib hm" href="index.html">Return to School Website</a>
  </div>
 </header>
+<dialog class="staff-profile-dialog" id="staff-profile-dialog" aria-labelledby="staff-profile-heading">
+ <div class="staff-profile-dialog-content">
+  <header class="staff-profile-dialog-header">
+   <h2 id="staff-profile-heading">My Profile</h2>
+   <button class="staff-profile-close" id="staff-profile-close" type="button" aria-label="Close profile">×</button>
+  </header>
+  <p class="staff-profile-email">Account email: <strong id="staff-profile-email"></strong></p>
+  <form class="staff-profile-form" id="staff-profile-form">
+   <label class="staff-auth-field" for="staff-profile-name">Display name
+    <input id="staff-profile-name" name="displayName" type="text" maxlength="80" autocomplete="name" required>
+   </label>
+   <button class="staff-auth-submit" type="submit">Save display name</button>
+   <p class="staff-profile-message" id="staff-profile-message" role="status" aria-live="polite"></p>
+  </form>
+ </div>
+</dialog>
 <script>
 (() => {
   const key = "amss-dashboard-theme";
@@ -257,60 +311,41 @@ body.staff-dashboard-page[data-academic-view="dibels"] #academic-dibels-link,bod
 })();
 </script>
 
-<nav class="tabs dashboard-nav" id="dashboard-navigation" aria-label="Workspace"><button class="dashboard-nav-menu-toggle" id="dashboard-nav-menu-toggle" type="button" aria-expanded="false" aria-controls="dashboard-navigation-links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Workspace</span><svg class="menu-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dashboard-nav-links" id="dashboard-navigation-links" style="display:contents"><a href="#plc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 8h18M5 8v3a4 4 0 0 0 8 0V8M11 8v3a4 4 0 0 0 8 0V8M4 21h16"/></svg>PLC</a><div class="dashboard-nav-group" id="dashboard-academic-group">
+<nav class="tabs dashboard-nav" id="dashboard-navigation" aria-label="Workspace"><button class="dashboard-nav-menu-toggle" id="dashboard-nav-menu-toggle" type="button" aria-expanded="false" aria-controls="dashboard-navigation-links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Workspace</span><svg class="menu-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dashboard-nav-links" id="dashboard-navigation-links" style="display:contents"><div class="dashboard-nav-category" id="dashboard-academic-category"><button class="dashboard-nav-category-trigger" id="dashboard-academic-category-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="dashboard-academic-category-menu">Academic <span aria-hidden="true">⌄</span></button><div class="dashboard-nav-submenu dashboard-nav-category-menu" id="dashboard-academic-category-menu" aria-label="Academic" hidden><a href="#plc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 8h18M5 8v3a4 4 0 0 0 8 0V8M11 8v3a4 4 0 0 0 8 0V8M4 21h16"/></svg>PLC</a><div class="dashboard-nav-group" id="dashboard-academic-group">
 <a href="#academic-performance" id="dashboard-academic-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="dashboard-academic-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M5 16V9m7 7V5m7 11v-4"/><path d="m4 7 7-3 8 4"/></svg>Academic Performance</a>
 <div class="dashboard-nav-submenu" id="dashboard-academic-menu" aria-label="Academic Performance views" hidden>
  <div class="dashboard-nav-subgroup" id="dashboard-academic-exam-group">
   <button class="dashboard-nav-submenu-trigger" id="dashboard-academic-exam-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="dashboard-academic-exam-menu">Exam <span aria-hidden="true">›</span></button>
   <div class="dashboard-nav-submenu nested" id="dashboard-academic-exam-menu" aria-label="Exam views" hidden><button class="dashboard-nav-submenu-trigger" type="button" data-academic-view="exam">Midterm</button><button class="dashboard-nav-submenu-trigger" type="button" data-academic-view="trial">Trial Exam</button></div>
  </div>
- <button class="dashboard-nav-submenu-trigger" type="button" data-academic-view="dibels">DIBELS</button>
-</div></div><a href="#support-staff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Support Staff</a><div class="dashboard-nav-group" id="dashboard-exam-info-group">
+</div></div></div></div><div class="dashboard-nav-category" id="dashboard-non-academic-category"><button class="dashboard-nav-category-trigger" id="dashboard-non-academic-category-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="dashboard-non-academic-category-menu">Non Academic <span aria-hidden="true">⌄</span></button><div class="dashboard-nav-submenu dashboard-nav-category-menu" id="dashboard-non-academic-category-menu" aria-label="Non Academic" hidden><a href="#support-staff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Support Staff</a></div></div><button class="dashboard-nav-category-trigger dashboard-nav-unavailable" type="button" aria-disabled="true" title="SSS destination is not available yet">SSS</button><button class="dashboard-nav-category-trigger dashboard-nav-unavailable" type="button" aria-disabled="true" title="Staff Secretary destination needs development">Staff Secretary</button><div class="dashboard-nav-group" id="dashboard-exam-info-group">
 <a href="#examination-information" id="dashboard-exam-info-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="dashboard-exam-info-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/></svg>Exam Information</a>
 <div class="dashboard-nav-submenu" id="dashboard-exam-info-menu" aria-label="Exam Information sections" hidden>
  <div class="dashboard-nav-subgroup" id="dashboard-annual-exam-group">
   <button class="annual-exam-submenu-trigger" id="dashboard-annual-exam-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="dashboard-annual-exam-menu">Annual Exam <span aria-hidden="true">›</span></button>
   <div class="dashboard-nav-submenu nested" id="dashboard-annual-exam-menu" aria-label="Annual Exam sections" hidden><button class="dashboard-nav-submenu-trigger" type="button" data-annual-exam-view="timeline">Examination Timeline</button><button class="dashboard-nav-submenu-trigger" type="button" data-annual-exam-view="timetable">Examination Timetable</button><button class="dashboard-nav-submenu-trigger" type="button" data-annual-exam-view="invigilation">Invigilation Duties</button><button class="dashboard-nav-submenu-trigger" type="button" data-annual-exam-view="other">Binders</button></div>
  </div>
-</div></div><a href="#teaching-resources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M9 7h6"/></svg>Teaching Resources</a><a href="#attendance"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18m-13 5 2 2 4-4"/></svg>Attendance</a><a href="#announcements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l7 4V6L7 10H4zM17 9a4 4 0 0 1 0 6"/></svg>Announcements</a><a href="#staff-services"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/></svg>Staff Services</a><a href="#staff-directory"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>Staff Directory</a></div></nav>
+</div></div></div></nav>
 <div class="shell">
 <main id="main-content">
+ <section class="c staff-password-card" id="staff-password-section" aria-labelledby="staff-password-heading" hidden>
+  <div class="k"><span class="ic" aria-hidden="true">⌑</span><div><div class="eb">ACCOUNT SECURITY</div><h1 id="staff-password-heading">Change Password</h1></div></div>
+  <p class="d">Confirm your current password, then choose a new password.</p>
+  <form id="dashboard-password-form" class="staff-auth-form">
+   <label class="staff-auth-field" for="dashboard-current-password">Current password
+    <input id="dashboard-current-password" name="currentPassword" type="password" autocomplete="current-password" required>
+   </label>
+   <label class="staff-auth-field" for="dashboard-new-password">New password
+    <input id="dashboard-new-password" name="newPassword" type="password" autocomplete="new-password" minlength="6" required>
+   </label>
+   <label class="staff-auth-field" for="dashboard-confirm-password">Confirm new password
+    <input id="dashboard-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="6" required>
+   </label>
+   <div class="staff-password-actions"><button class="staff-auth-submit" type="submit">Change password</button><button class="staff-password-cancel" id="cancel-staff-password" type="button">Cancel</button></div>
+  </form>
+  <p id="dashboard-password-message" class="staff-auth-message" role="status" aria-live="polite"></p>
+ </section>
  <section id="academic-performance" aria-label="Academic Performance" hidden>
-  <section id="academic-dibels-panel" class="dibels-dashboard academic-dibels-panel" aria-labelledby="dibels-heading" hidden>
-   <header class="dibels-heading"><div><p class="dibels-eyebrow">READING RESULTS</p><h1 id="dibels-heading">DIBELS</h1><p>Explore reading results across grades and classes. Use the filters to focus the view.</p></div><p id="dibels-load-status" class="dibels-status" role="status" aria-live="polite">Loading results…</p></header>
-   <section class="dibels-panel dibels-filter-panel" aria-label="DIBELS filters"><div class="dibels-filters">
-    <label>Round<select id="dibels-round-filter"><option value="">All rounds</option></select></label>
-    <label>Grade<select id="dibels-grade-filter"><option value="">All grades</option></select></label>
-    <label>Class / section<select id="dibels-class-filter"><option value="">All classes</option></select></label>
-    <label>Assessment stage<select id="dibels-stage-filter"><option value="">Beginning and End</option><option value="Beginning">Beginning</option><option value="End">End</option></select></label>
-   </div><p id="dibels-filter-summary" class="dibels-filter-summary" aria-live="polite">All rounds · All grades · All classes · Both stages</p></section>
-   <section class="dibels-kpis" aria-label="Filtered result summary">
-    <article class="dibels-kpi"><h2>Assessment records</h2><strong id="dibels-count-records">—</strong><p>Matching records</p></article>
-    <article class="dibels-kpi"><h2>Unique students</h2><strong id="dibels-count-students">—</strong><p>Matched by class and ID</p></article>
-    <article class="dibels-kpi"><h2>Grades</h2><strong id="dibels-count-grades">—</strong><p>With matching records</p></article>
-    <article class="dibels-kpi"><h2>Classes</h2><strong id="dibels-count-classes">—</strong><p>With matching records</p></article>
-   </section>
-   <section class="dibels-visuals" aria-label="Reading result bar charts">
-    <section class="dibels-panel dibels-chart-panel dibels-chart-composite" aria-labelledby="dibels-composite-heading"><h2 id="dibels-composite-heading">Beginning Composite Score</h2><p>Student counts across recorded score ranges by class. The score scale and interpretation are unverified.</p><div id="dibels-chart-composite" class="dibels-bar-chart" aria-label="Beginning Composite score bar graph"></div><p class="dibels-composite-note">The field is labelled “Beginning Composite score” on some End-stage records. Its meaning and comparability have not been confirmed.</p></section>
-    <section class="dibels-panel dibels-chart-panel" aria-labelledby="dibels-accuracy-heading"><h2 id="dibels-accuracy-heading">Reading accuracy (ORF)</h2><p>Student counts across accuracy ranges by class · percentage</p><div id="dibels-chart-accuracy" class="dibels-bar-chart" aria-label="Reading accuracy bar graph"></div></section>
-    <section class="dibels-panel dibels-chart-panel" aria-labelledby="dibels-words-heading"><h2 id="dibels-words-heading">Correct words read</h2><p>Student counts across correct-word ranges by class · words</p><div id="dibels-chart-words" class="dibels-bar-chart" aria-label="Correct words read bar graph"></div></section>
-    <section class="dibels-panel dibels-chart-panel" aria-labelledby="dibels-maze-heading"><h2 id="dibels-maze-heading">MAZE adjusted score</h2><p>Student counts across score ranges by class · score points</p><div id="dibels-chart-maze" class="dibels-bar-chart" aria-label="MAZE adjusted score bar graph"></div></section>
-   </section>
-   <section class="dibels-panel dibels-lookup-panel" aria-labelledby="dibels-lookup-heading"><div class="dibels-panel-heading"><div><h2 id="dibels-lookup-heading">Find a student</h2><p>Search by name, class or ID. Select a result to view available assessments.</p></div></div>
-    <label class="dibels-student-search-label" for="dibels-student-search">Student search</label><input id="dibels-student-search" class="dibels-student-search" type="search" autocomplete="off" placeholder="Type a student name, class or ID" aria-controls="dibels-student-suggestions" aria-autocomplete="list">
-    <div id="dibels-student-suggestions" class="dibels-student-suggestions" role="listbox" aria-label="Student search results"></div>
-    <div id="dibels-student-record-controls" class="dibels-student-record-controls" hidden><label>Assessment<select id="dibels-student-record"></select></label></div>
-    <article id="dibels-student-card" class="dibels-student-card" aria-live="polite"><p>Search for a student to view their results.</p></article>
-   </section>
-   <details class="dibels-details" id="dibels-student-details"><summary>View detailed results</summary>
-    <div class="dibels-table-tools"><label for="dibels-table-search">Search these results</label><input id="dibels-table-search" type="search" placeholder="Search name, class, round or ID"></div>
-    <p id="dibels-table-count" class="dibels-detail-note" aria-live="polite"></p>
-    <div class="dibels-table-wrap"><table class="dibels-table dibels-results-table"><caption class="dibels-sr-only">Filtered student reading results</caption><thead><tr><th scope="col">Student / ID</th><th scope="col">Class</th><th scope="col">Round</th><th scope="col">Stage</th><th scope="col">Correct words</th><th scope="col">Reading accuracy</th><th scope="col">MAZE adjusted</th><th scope="col">Beginning Composite</th><th scope="col">Review</th></tr></thead><tbody id="dibels-results-body"><tr><td colspan="9">Loading records…</td></tr></tbody></table></div>
-    <nav class="dibels-pagination" aria-label="Student result pages"><button type="button" id="dibels-page-prev">Previous</button><span id="dibels-page-label" aria-live="polite">Page 1</span><button type="button" id="dibels-page-next">Next</button></nav>
-    <section class="dibels-detail-section"><h2>Scores to review</h2><div id="dibels-quality-counts" class="dibels-quality-counts"></div><div class="dibels-table-wrap"><table class="dibels-table"><caption class="dibels-sr-only">Scores identified for review</caption><thead><tr><th scope="col">Concern</th><th scope="col">Student</th><th scope="col">Measure</th><th scope="col">Note</th></tr></thead><tbody id="dibels-quality-body"><tr><td colspan="4">No review notes.</td></tr></tbody></table></div></section>
-    <details class="dibels-nested-details"><summary>Student score comparisons</summary><div class="dibels-filters dibels-compare-controls"><label>Compare<select id="dibels-compare-mode"><option value="within">Beginning and End</option><option value="rounds">Same stage across rounds</option></select></label></div><p id="dibels-comparison-note" class="dibels-muted" aria-live="polite"></p><div class="dibels-table-wrap"><table class="dibels-table"><caption class="dibels-sr-only">Matched student score comparisons</caption><thead><tr><th scope="col">Class</th><th scope="col">Student</th><th scope="col">Match</th><th scope="col">Reading accuracy A / B</th><th scope="col">Accuracy difference</th><th scope="col">Correct words A / B</th><th scope="col">MAZE adjusted A / B</th></tr></thead><tbody id="dibels-comparison-body"><tr><td colspan="7">No matched results.</td></tr></tbody></table></div><nav class="dibels-pagination" aria-label="Comparison result pages"><button type="button" id="dibels-compare-page-prev">Previous</button><span id="dibels-compare-page-label" aria-live="polite">Page 1</span><button type="button" id="dibels-compare-page-next">Next</button></nav></details>
-   </details>
-  </section>
   <div id="academic-exam-panel" role="region" aria-labelledby="academic-midterm-link">
  <section class="academic-view" id="academic" aria-labelledby="academic-heading">
   <header class="academic-heading"><div><p class="eb">ACADEMIC PERFORMANCE</p><h1 id="academic-heading">Exam results</h1><p>Midterm subject averages compared with school targets.</p></div></header>
@@ -361,23 +396,8 @@ body.staff-dashboard-page[data-academic-view="dibels"] #academic-dibels-link,bod
   <div class="k"><span class="ic"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><div class="eb">COLLEAGUES</div><h2>Support Staff</h2></div></div>
   <div class="people" id="support-people" aria-live="polite"></div>
  </section>
- <section class="c s-svc" id="attendance">
-  <div class="k"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18m-13 5 2 2 4-4"/></svg></span><div><div class="eb">STAFF SERVICES</div><h2>Attendance</h2></div></div>
-  <div class="empty"><span class="dot" aria-hidden="true">✓</span><div><b>No attendance service is connected.</b><span>Attendance records and tools are not available in this dashboard.</span></div></div>
- </section>
 
  <div class="bento">
-  <section class="c s-ann" id="announcements">
-   <div class="k"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6L7 10H4zM17 9a4 4 0 0 1 0 6"/></svg></span><div><div class="eb">SCHOOL NOTICES</div><h2>Announcements</h2></div><a class="push" href="news.html">Public News &amp; Events ↗</a></div>
-   <p class="d">Official school notices and staff announcements will appear here when an authorised source is connected.</p>
-   <div class="empty"><span class="dot">▤</span><div><b>No announcements available yet.</b><span>New notices can be added here without changing the dashboard layout.</span></div></div>
-  </section>
-
-  <section class="c s-res" id="teaching-resources">
-   <div class="k"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M9 7h6"/></svg></span><div><div class="eb">TEACHING &amp; LEARNING</div><h2>Teaching Resources</h2></div></div>
-   <p class="d">Teaching documents, lesson plans, worksheets, curriculum and subject resources can be organised here.</p>
-   <div class="empty"><span class="dot">▧</span><div><b>No teaching resources connected yet.</b><span>Authorised resource links will appear here when a protected source is available.</span></div></div>
-  </section>
 
   <section class="c s-exam" id="examination-information">
    <div class="k"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/></svg></span><div><div class="eb">ASSESSMENT</div><h2>Exam Information</h2></div></div>
@@ -393,36 +413,21 @@ body.staff-dashboard-page[data-academic-view="dibels"] #academic-dibels-link,bod
     <section class="annual-exam-panel" id="annual-panel-other" role="region" aria-label="Binders" data-annual-panel="other" hidden><div class="annual-card"><h3>Annual exam paper binders</h3><div data-annual-binders></div></div><div class="annual-card"><h3>Source workbook checks</h3><div data-annual-source-checks></div></div></section>
    </div>
   </section>
-
-  <section class="c s-svc" id="staff-services">
-   <div class="k"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/></svg></span><div><div class="eb">SCHOOL SYSTEMS</div><h2>Staff Services</h2></div></div>
-   <p class="d">A starting point for authorised staff tools and school administration services.</p>
-   <div class="tiles">
-    <div class="tile"><span class="g">▱</span><div><b>Staff forms &amp; documents</b><span>Authorised forms and administrative documents.</span></div><em class="tag">Coming soon</em></div>
-    <div class="tile"><span class="g">◷</span><div><b>Meeting information</b><span>Staff meeting notices and shared information.</span></div><em class="tag">Coming soon</em></div>
-   </div>
-  </section>
-
-  <section class="c s-dir" id="staff-directory">
-   <div class="k"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg></span><div><div class="eb">COLLEAGUES</div><h2>Staff Directory</h2></div></div>
-   <p class="d">Authorised staff profiles will be listed here when a connected directory is available.</p>
-   <div class="empty"><span class="dot">⌕</span><div><b>The directory is empty until an authorised data source is connected.</b></div></div>
-  </section>
  </div>
 </main>
 </div>
 
-<script src="assets/js/plc.js" defer></script>
-<script src="assets/js/staff/staff-data.js" defer></script>
+<script type="module" src="assets/js/plc.js"></script>
 <script src="assets/js/chart-rendering.js" defer></script>
-<script src="assets/js/academic-target-dashboard.js" defer></script>
-<script src="assets/js/trial-exam-dashboard.js" defer></script>
-<script src="assets/js/dibels-dashboard.js" defer></script>
-<script src="assets/js/annual-exam-dashboard.js" defer></script>
-<script>
+<script type="module" src="assets/js/academic-target-dashboard.js"></script>
+<script type="module" src="assets/js/trial-exam-dashboard.js"></script>
+<script type="module" src="assets/js/annual-exam-dashboard.js"></script>
+<script type="module" src="assets/js/staff-dashboard-auth.js"></script>
+<script type="module">
+import { loadDashboardDocument } from "./assets/js/dashboard-firestore.js";
+
 const $=i=>document.getElementById(i);
-const renderSupportStaff=()=>{
- const directory=window.AMSS_STAFF_DIRECTORY;
+const renderSupportStaff=(directory)=>{
  const group=directory?.groups.find(item=>item.id==="support-staff");
  const peopleById=new Map((directory?.staff||[]).map(person=>[person.id,person]));
  const container=$("support-people");
@@ -442,7 +447,7 @@ const renderSupportStaff=()=>{
   details.append(label,role);card.append(avatar,details);container.append(card);
  }
 };
-if(window.AMSS_STAFF_DIRECTORY)renderSupportStaff();else document.addEventListener("DOMContentLoaded",renderSupportStaff,{once:true});
+loadDashboardDocument("staffDirectory","current").then(renderSupportStaff).catch(error=>console.error("Support staff could not be loaded from Firestore.",error));
 const links=[...document.querySelectorAll(".dashboard-nav a[href^=\"#\"]")];
 const dashboardNavigation=document.querySelector("#dashboard-navigation");
 const dashboardMenuToggle=document.querySelector("#dashboard-nav-menu-toggle");
@@ -495,6 +500,26 @@ function setDashboardMenuOpen(isOpen){
  dashboardMenuToggle?.setAttribute("aria-expanded",String(open));
  dashboardMenuToggle?.setAttribute("aria-label",open?"Close workspace navigation":"Open workspace navigation");
 }
+const dashboardCategories=[...document.querySelectorAll(".dashboard-nav-category")];
+function setDashboardCategoryOpen(group,isOpen){
+ for(const category of dashboardCategories){
+  const open=category===group&&isOpen;
+  const trigger=category.querySelector(".dashboard-nav-category-trigger[aria-controls]");
+  const menu=trigger&&document.getElementById(trigger.getAttribute("aria-controls"));
+  trigger?.setAttribute("aria-expanded",String(open));
+  if(menu)menu.hidden=!open;
+ }
+}
+for(const category of dashboardCategories){
+ const trigger=category.querySelector(".dashboard-nav-category-trigger[aria-controls]");
+ trigger?.addEventListener("click",()=>setDashboardCategoryOpen(category,trigger.getAttribute("aria-expanded")!=="true"));
+ trigger?.addEventListener("keydown",event=>{
+  if(event.key==="ArrowDown"){
+   event.preventDefault();setDashboardCategoryOpen(category,true);
+   category.querySelector(".dashboard-nav-category-menu a, .dashboard-nav-category-menu button")?.focus();
+  }
+ });
+}
 let dashboardAcademicCloseTimer=0;
 function setDashboardAcademicOpen(isOpen){
  clearTimeout(dashboardAcademicCloseTimer);
@@ -524,12 +549,22 @@ document.addEventListener("keydown",event=>{
  if(event.key!=="Escape"||dashboardMenuToggle?.getAttribute("aria-expanded")!=="true")return;
  setDashboardMenuOpen(false);dashboardMenuToggle.focus();
 });
+document.addEventListener("click",event=>{
+ if(event.target instanceof Node&&dashboardCategories.some(category=>category.contains(event.target)))return;
+ setDashboardCategoryOpen(null,false);
+});
+document.addEventListener("keydown",event=>{
+ if(event.key!=="Escape")return;
+ const openCategory=dashboardCategories.find(category=>category.querySelector(".dashboard-nav-category-trigger[aria-expanded=true]"));
+ if(openCategory){setDashboardCategoryOpen(null,false);openCategory.querySelector(".dashboard-nav-category-trigger[aria-controls]")?.focus();}
+});
 links.forEach(link=>link.addEventListener("click",event=>{
  event.preventDefault();
  const id=link.hash.slice(1);
  if(!tabs.has(id))return;
  if(id!==activeTab){history.pushState({...(history.state||{}),dashboardTab:id},"",`#${id}`)}
  showTab(id);
+ if(link!==dashboardAcademicTrigger)setDashboardCategoryOpen(null,false);
  if(link===dashboardAcademicTrigger){
   const pointerClick=finePointerNavigation.matches&&event.detail>0;
   setDashboardAcademicOpen(pointerClick||dashboardAcademicTrigger.getAttribute("aria-expanded")!=="true");
@@ -638,13 +673,11 @@ window.addEventListener("hashchange",()=>showTab(tabFromLocation()));
 showTab(tabFromLocation(),{scroll:false});
 const examPanel=$("academic-exam-panel");
 const trialPanel=$("academic-trial-panel");
-const dibelsPanel=$("academic-dibels-panel");
 function selectAcademicView(view){
- const isMidterm=view==="exam",isTrial=view==="trial",isDibels=view==="dibels";
+ const isMidterm=view==="exam",isTrial=view==="trial";
  document.body.dataset.academicView=view;
  if(examPanel)examPanel.hidden=!isMidterm;
  if(trialPanel)trialPanel.hidden=!isTrial;
- if(dibelsPanel)dibelsPanel.hidden=!isDibels;
  document.querySelectorAll("#dashboard-academic-menu [data-academic-view]").forEach(button=>{
   if(button.dataset.academicView===view)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current");
  });

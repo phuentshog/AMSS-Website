@@ -1,4 +1,5 @@
-const DATA_URL = "assets/data/academic-target-2026.json";
+import { loadDashboardDocument } from "./dashboard-firestore.js";
+
 const classLabels = { VI: "Class VI", VIII: "Class VIII", X: "Class X" };
 const academicRoot = document.querySelector("#academic");
 
@@ -353,7 +354,7 @@ if (academicRoot) {
   subjectSearch?.addEventListener("input", filtersChanged);
   clearSearch?.addEventListener("click", () => { if (subjectSearch) subjectSearch.value = ""; filtersChanged(); subjectSearch?.focus(); });
 
-  fetch(DATA_URL).then((response) => response.ok ? response.json() : Promise.reject(new Error("Academic data unavailable"))).then((data) => {
+  loadDashboardDocument("academicResults", "2026").then((data) => {
     if (data?.auditStatus !== "verified" || !Array.isArray(data.records)) throw new Error("Verified academic audit data is unavailable");
     records = normalizeAndDeduplicate(data.records.filter((record) => Object.hasOwn(classLabels, record?.class)
       && typeof record?.subject === "string" && record.subject.trim().toLocaleLowerCase() !== "ss" && record.subject.trim().toLocaleLowerCase() !== "social studies"

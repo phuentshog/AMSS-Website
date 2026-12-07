@@ -1,0 +1,87 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function rolePath(uid) {
+      return /databases/$(database)/documents/roles/$(uid);
+    }
+
+    function hasStaffRole() {
+      return signedIn()
+        && exists(rolePath(request.auth.uid))
+        && get(rolePath(request.auth.uid)).data.role in ['staff', 'admin'];
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(rolePath(request.auth.uid))
+        && get(rolePath(request.auth.uid)).data.role == 'admin';
+    }
+
+    match /roles/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['role'])
+        && request.resource.data.role in ['staff', 'admin'];
+      allow delete: if isAdmin();
+    }
+
+    match /staffProfiles/{uid} {
+      allow read: if hasStaffRole() && (request.auth.uid == uid || isAdmin());
+      allow create, update: if hasStaffRole()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['displayName', 'updatedAt'])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.matches('.*\\S.*')
+        && request.resource.data.displayName.size() <= 80
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /annualExamDuties/{dutyId} {
+      allow read: if hasStaffRole();
+      allow write: if isAdmin();
+    }
+
+    match /attendanceRecords/{recordId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /staffPrivate/{uid} {
+      allow read, write: if isAdmin();
+    }
+
+    match /studentExamRecords/{recordId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /{collection}/{document=**} {
+      allow read: if collection in [
+        'staffDirectory',
+        'academicResults',
+        'trialExamAnalysis',
+        'annualExamInfo',
+        'plcRecords',
+        'announcements',
+        'teachingResources'
+      ] && hasStaffRole();
+
+      allow write: if collection in [
+        'staffDirectory',
+        'academicResults',
+        'trialExamAnalysis',
+        'annualExamInfo',
+        'plcRecords',
+        'announcements',
+        'teachingResources'
+      ] && isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

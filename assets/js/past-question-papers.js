@@ -581,7 +581,7 @@
 
   const loadCatalogue = async () => {
     try {
-      const response = await fetch('examination/data/papers-review.json', { headers: { Accept: 'application/json' } });
+      const response = await fetch('examination/data/papers.json', { headers: { Accept: 'application/json' } });
       if (!response.ok) throw new Error(`Catalogue request failed (${response.status}).`);
       const catalogue = await response.json();
       if (!catalogue || !Array.isArray(catalogue.papers)) throw new Error('The catalogue data is not in the expected format.');
