@@ -4,6 +4,7 @@ const root = document.querySelector(".plc-page");
 
 if (root) {
   const isEmbedded = root.classList.contains("plc-dashboard-embed");
+  const includeDriveLinks = document.body.dataset.plcDriveLinks !== "disabled";
   const status = document.querySelector("#plc-status");
   const retry = document.querySelector("#plc-retry");
   const departmentTotal = document.querySelector("#plc-department-total");
@@ -119,7 +120,7 @@ if (root) {
   }
 
   function folderAnchor(record, text, className) {
-    if (!validFolderUrl(record.folderUrl)) return null;
+    if (!includeDriveLinks || !validFolderUrl(record.folderUrl)) return null;
     const link = makeElement("a", className, text);
     link.href = record.folderUrl;
     link.target = "_blank";
@@ -186,6 +187,7 @@ if (root) {
   }
 
   function makeFolderNote(record) {
+    if (!includeDriveLinks) return null;
     if (validFolderUrl(record.folderUrl)) return makeElement("span", "plc-folder-note", "Open Drive folder ↗");
     return makeElement("span", "plc-folder-note plc-folder-note--missing", "No folder linked");
   }
@@ -199,7 +201,8 @@ if (root) {
     copy.append(makeElement("strong", "", record.name));
     copy.append(makeElement("span", "plc-card-department", department.name));
     copy.append(makeElement("span", "plc-card-role", record.role || "Role not listed"));
-    copy.append(makeFolderNote(record));
+    const folderNote = makeFolderNote(record);
+    if (folderNote) copy.append(folderNote);
     card.append(copy);
     return card;
   }

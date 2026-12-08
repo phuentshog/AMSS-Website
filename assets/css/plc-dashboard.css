@@ -513,6 +513,7 @@
   .staff-dashboard-page .plc-dashboard-embed .plc-department-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .staff-dashboard-page .plc-dashboard-embed .plc-member-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
 @media (max-width: 600px) {
   .staff-dashboard-page .plc-dashboard-embed .plc-shell { gap: 16px; padding: 18px 14px 0; }
   .staff-dashboard-page .plc-dashboard-embed .plc-hero h1 { font-size: 28px; }
@@ -537,4 +538,146 @@
   .staff-dashboard-page .plc-dashboard-embed *,
   .staff-dashboard-page .plc-dashboard-embed *::before,
   .staff-dashboard-page .plc-dashboard-embed *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* PLC directory visual refresh, keeping its existing data and click targets. */
+.staff-dashboard-page .plc-dashboard-embed {
+  --plc-page:#f4f6fb;
+  --plc-surface:#ffffff;
+  --plc-surface-soft:#f8f9ff;
+  --plc-surface-muted:#eef0ff;
+  --plc-text:#0f172a;
+  --plc-body:#334155;
+  --plc-muted:#64748b;
+  --plc-accent:#4f46e5;
+  --plc-accent-soft:#eef0ff;
+  --plc-border:#e5e9f2;
+  --plc-radius:20px;
+  --plc-shadow:0 8px 24px rgb(15 23 42 / 6%);
+  --plc-shadow-hover:0 16px 34px rgb(37 99 235 / 13%);
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+:root[data-theme="dark"] .staff-dashboard-page .plc-dashboard-embed {
+  --plc-page:#0a0f1d;
+  --plc-surface:#111a2e;
+  --plc-surface-soft:#151f37;
+  --plc-surface-muted:#1c2547;
+  --plc-text:#e8edf7;
+  --plc-body:#c4cee0;
+  --plc-muted:#8a97b0;
+  --plc-accent:#818cf8;
+  --plc-accent-soft:#1c2547;
+  --plc-border:#1e2a45;
+  --plc-shadow:0 8px 24px rgb(0 0 0 / 20%);
+  --plc-shadow-hover:0 16px 34px rgb(0 0 0 / 32%);
+}
+.staff-dashboard-page .plc-dashboard-embed .plc-shell { gap:24px; }
+.staff-dashboard-page .plc-dashboard-embed .plc-hero { gap:10px; }
+.staff-dashboard-page .plc-dashboard-embed .plc-hero .plc-eyebrow {
+  display:inline-flex;
+  width:max-content;
+  align-items:center;
+  margin:0 0 2px;
+  padding:7px 12px;
+  border-radius:999px;
+  color:var(--plc-accent);
+  background:var(--plc-accent-soft);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.08em;
+}
+.staff-dashboard-page .plc-dashboard-embed .plc-hero h1 { font-size:34px; font-weight:700; letter-spacing:-.035em; }
+.staff-dashboard-page .plc-dashboard-embed .plc-hero-copy { color:var(--plc-muted); font-size:16px; }
+.staff-dashboard-page .plc-dashboard-embed .plc-stats { display:none; }
+.staff-dashboard-page .plc-dashboard-embed .plc-search-panel { gap:10px; }
+.staff-dashboard-page .plc-dashboard-embed .plc-search-label { font-size:14px; font-weight:650; }
+.staff-dashboard-page .plc-dashboard-embed .plc-search-control {
+  min-height:58px;
+  padding-inline:17px;
+  border-radius:14px;
+  box-shadow:0 5px 18px rgb(15 23 42 / 6%);
+}
+.staff-dashboard-page .plc-dashboard-embed .plc-search-input { min-height:56px; font-size:15px; }
+.staff-dashboard-page .plc-dashboard-embed .plc-department-grid { gap:20px; }
+.staff-dashboard-page .plc-dashboard-embed .plc-department-tile {
+  grid-template-columns:52px minmax(0,1fr) 22px;
+  grid-template-rows:auto auto 1fr;
+  gap:12px 14px;
+  min-height:184px;
+  padding:26px;
+  overflow:hidden;
+  border-radius:20px;
+  background:var(--plc-surface);
+  box-shadow:var(--plc-shadow);
+  isolation:isolate;
+}
+.staff-dashboard-page .plc-dashboard-embed .plc-department-tile::before {
+  position:absolute;
+  z-index:-1;
+  top:-42px;
+  right:-42px;
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgb(99 102 241 / 14%),transparent 70%);
+  content:"";
+  opacity:0;
+  transition:opacity 160ms ease;
+}
+.staff-dashboard-page .plc-dashboard-embed .plc-department-tile:hover::before { opacity:1; }
+.staff-dashboard-page .plc-dashboard-embed .plc-department-tile:hover { transform:translateY(-3px); border-color:color-mix(in srgb,var(--plc-accent) 42%,var(--plc-border)); }
+.staff-dashboard-page .plc-dashboard-embed .plc-department-icon {
+  grid-column:1;
+  grid-row:1;
+  align-self:start;
+  width:52px;
+  height:52px;
+  border:0;
+  border-radius:15px;
+  color:#fff;
+  background:linear-gradient(135deg,#4f46e5,#2563eb);
+}
+:root[data-theme="dark"] .staff-dashboard-page .plc-dashboard-embed .plc-department-icon { background:linear-gradient(135deg,#6366f1,#3b82f6); }
+.staff-dashboard-page .plc-dashboard-embed .plc-department-icon svg { width:24px; height:24px; stroke:#fff; }
+.staff-dashboard-page .plc-dashboard-embed .plc-department-tile h3 {
+  grid-column:2;
+  grid-row:1;
+  align-self:center;
+  margin:0;
+  font-size:19px;
+  font-weight:650;
+  letter-spacing:-.02em;
+}
+.staff-dashboard-page .plc-dashboard-embed .plc-tile-count {
+  grid-column:2 / 4;
+  grid-row:2;
+  color:var(--plc-muted);
+  font-size:0;
+}
+.staff-dashboard-page .plc-dashboard-embed .plc-tile-count::before { content:"Faculty and shared Drive folder"; font-size:13px; }
+.staff-dashboard-page .plc-dashboard-embed .plc-avatar-stack { display:none; }
+.staff-dashboard-page .plc-dashboard-embed .plc-tile-arrow { grid-column:3; grid-row:1; color:var(--plc-accent); }
+.staff-dashboard-page .plc-dashboard-embed .plc-department-tile::after {
+  position:absolute;
+  left:92px;
+  bottom:24px;
+  color:var(--plc-accent);
+  content:"Open department";
+  font-size:13px;
+  font-weight:650;
+}
+.staff-dashboard-page .plc-dashboard-embed .plc-department-tile:hover .plc-tile-arrow { transform:translateX(4px); }
+.staff-dashboard-page .plc-dashboard-embed .plc-panel,
+.staff-dashboard-page .plc-dashboard-embed .plc-search-result,
+.staff-dashboard-page .plc-dashboard-embed .plc-hod-card,
+.staff-dashboard-page .plc-dashboard-embed .plc-teacher-card { border-radius:20px; box-shadow:var(--plc-shadow); }
+@media (max-width:1050px) {
+  .staff-dashboard-page .plc-dashboard-embed .plc-department-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:600px) {
+  .staff-dashboard-page .plc-dashboard-embed .plc-hero h1 { font-size:30px; }
+  .staff-dashboard-page .plc-dashboard-embed .plc-hero-copy { font-size:15px; }
+  .staff-dashboard-page .plc-dashboard-embed .plc-department-grid { grid-template-columns:minmax(0,1fr); gap:16px; }
+  .staff-dashboard-page .plc-dashboard-embed .plc-department-tile { min-height:170px; padding:22px; }
+  .staff-dashboard-page .plc-dashboard-embed .plc-department-tile::after { left:88px; bottom:21px; }
 }

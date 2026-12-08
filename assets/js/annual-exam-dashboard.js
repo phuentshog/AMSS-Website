@@ -1,18 +1,24 @@
 import { loadDashboardCollection, loadDashboardDocument } from "./dashboard-firestore.js";
+import { getDashboardYear } from "./dashboard-year.js";
 
 (() => {
   const root = document.querySelector("#annual-exam-content");
   if (!root) return;
+  const dashboardYear = getDashboardYear();
   const fmt = value => value == null || value === "" ? "—" : String(value);
   const escape = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
   const cell = value => `<td>${escape(fmt(value))}</td>`;
   const rowList = rows => rows.map(row => `<tr>${row.map(cell).join("")}</tr>`).join("");
   const table = (headers, rows, label) => `<div class="annual-table-wrap"><table aria-label="${escape(label)}"><thead><tr>${headers.map(h => `<th scope="col">${escape(h)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
   const card = (title, content) => `<section class="annual-card"><h3>${escape(title)}</h3>${content}</section>`;
-  loadDashboardDocument("annualExamInfo", "2026")
+  loadDashboardDocument("annualExamInfo", dashboardYear)
     .then(async data => {
-      const dutyRecords = await loadDashboardCollection("annualExamDuties", "sourceOrder");
-      data.invigilation.duties = dutyRecords.map(({ sourceOrder, ...duty }) => duty);
+      if (dashboardYear === "2026") {
+        const dutyRecords = await loadDashboardCollection("annualExamDuties", "sourceOrder");
+        data.invigilation.duties = dutyRecords.map(({ sourceOrder, ...duty }) => duty);
+      } else if (!Array.isArray(data?.invigilation?.duties)) {
+        throw new Error("Year-specific annual duties are missing from annualExamInfo/2027");
+      }
       const timeline = data.timeline.events;
       root.querySelector("[data-annual-timeline]").innerHTML = `<ol class="annual-timeline-list" aria-label="Annual examination timeline">${timeline.map(x => `<li class="annual-timeline-item"><time>${escape(x.date)}</time><div><h3>${escape(x.event)}</h3><p>Duration: ${escape(x.duration)}</p></div></li>`).join("")}</ol>`;
       root.querySelector("[data-annual-timeline-note]").innerHTML = [...data.timeline.notes.map(n => `<p>${escape(n)}</p>`), `<p class="annual-source-note">${escape(data.timeline.asteriskNote)}</p>`].join("");
@@ -53,6 +59,14 @@ import { loadDashboardCollection, loadDashboardDocument } from "./dashboard-fire
       root.querySelector("[data-annual-source-checks]").innerHTML = examInfo.checks.length ? `<ul>${examInfo.checks.map(c => `<li><strong>${escape(c.check)}</strong>: ${escape(c.result)} ${escape(c.status)}</li>`).join("")}</ul>` : "";
     })
     .catch(error => {
-      console.error("Annual Exam 2026 data:", error);
+      console.error(`Annual Exam ${dashboardYear} data:`, error);
+      if (dashboardYear === "2027") {
+        const notice = document.createElement("div");
+        notice.className = "academic-empty";
+        const heading = document.createElement("strong");
+        heading.textContent = "2027 Annual Exam data is not configured.";
+        notice.append(heading, document.createTextNode("Year-specific timetable and duty data will appear here when annualExamInfo/2027 is provided."));
+        root.replaceChildren(notice);
+      }
     });
 })();
