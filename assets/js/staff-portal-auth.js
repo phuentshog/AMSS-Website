@@ -1,7 +1,7 @@
 import { auth, changeTeacherPassword, sendPasswordReset, signInTeacher, signOut } from "./firebase-auth.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
-const dashboardUrl = "AMSS%20Staff%20Dashboard.html";
+const dashboardUrl = "AMSS%20Staff%20Dashboard%202027.html";
 const params = new URLSearchParams(window.location.search);
 const requestedMode = params.get("mode");
 const loginPanel = document.querySelector("#staff-login-panel");

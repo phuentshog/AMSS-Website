@@ -1,8 +1,10 @@
 import { loadDashboardDocument } from "./dashboard-firestore.js";
+import { getDashboardYear } from "./dashboard-year.js";
 
 (() => {
   const root = document.querySelector("#academic-trial-panel");
   if (!root) return;
+  const dashboardYear = getDashboardYear();
   const classLabels = { VI: "Class VI", VIII: "Class VIII", X: "Class X" };
   const classes = Object.keys(classLabels);
   const $ = (id) => document.getElementById(id);
@@ -117,7 +119,7 @@ import { loadDashboardDocument } from "./dashboard-firestore.js";
       tableBody.append(tr);
     });
   }
-  loadDashboardDocument("trialExamAnalysis", "2026").then((data) => {
+  loadDashboardDocument("trialExamAnalysis", dashboardYear).then((data) => {
     if (!Array.isArray(data.records) || !data.passStats) throw new Error("Trial Exam data is incomplete");
     records = data.records; passStats = data.passStats;
     $("trial-method-text").textContent = `${data.method} Target achievement uses the same rule as Midterm: a mean at or above the target is achieved. Means and targets are displayed on a 100-mark scale.`;

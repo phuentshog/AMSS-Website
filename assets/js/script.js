@@ -5,31 +5,22 @@
 // ============================================================
 document.documentElement.classList.add("js");
 
-// The public site keeps its theme preference separate from the staff dashboard.
-const publicThemeKey = "amss-public-theme";
+// Theme state is shared with the staff portal and dashboards via theme-sync.js.
 const publicThemeToggle = document.createElement("button");
 publicThemeToggle.className = "theme-toggle";
 publicThemeToggle.type = "button";
 publicThemeToggle.setAttribute("aria-label", "Switch to dark mode");
 publicThemeToggle.title = "Switch to dark mode";
 publicThemeToggle.innerHTML = '<svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"></path></svg>';
-function applyPublicTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  const dark = theme === "dark";
-  publicThemeToggle.setAttribute("aria-label", `Switch to ${dark ? "light" : "dark"} mode`);
-  publicThemeToggle.title = `Switch to ${dark ? "light" : "dark"} mode`;
-}
-let publicTheme = "light";
-try { publicTheme = localStorage.getItem(publicThemeKey) === "dark" ? "dark" : "light"; } catch {}
-applyPublicTheme(publicTheme);
-publicThemeToggle.addEventListener("click", () => {
-  publicTheme = publicTheme === "dark" ? "light" : "dark";
-  applyPublicTheme(publicTheme);
-  try { localStorage.setItem(publicThemeKey, publicTheme); } catch {}
-});
 const publicThemeActions = document.querySelector(".site-header .header-actions");
 if (publicThemeActions) publicThemeActions.prepend(publicThemeToggle);
-else document.querySelector(".portal-header .portal-back-link")?.before(publicThemeToggle);
+else {
+  const portalBackLink = document.querySelector(".portal-header .portal-back-link");
+  const portalThemeHost = document.querySelector(".staff-login-right");
+  if (portalBackLink) portalBackLink.before(publicThemeToggle);
+  else if (portalThemeHost) portalThemeHost.prepend(publicThemeToggle);
+}
+window.AMSSTheme?.refreshControls();
 
 const SPMS_DATA = {
   sources: ["SPMS Score.xlsx", "Academic Learning Score.xlsx", "Non Academic Score.xlsx"],

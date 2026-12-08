@@ -1,9 +1,11 @@
 import { loadDashboardDocument } from "./dashboard-firestore.js";
+import { getDashboardYear } from "./dashboard-year.js";
 
 const classLabels = { VI: "Class VI", VIII: "Class VIII", X: "Class X" };
 const academicRoot = document.querySelector("#academic");
 
 if (academicRoot) {
+  const dashboardYear = getDashboardYear();
   const chartTools = window.AMSSCharts;
   let activeClass = "";
   let records = [];
@@ -354,7 +356,7 @@ if (academicRoot) {
   subjectSearch?.addEventListener("input", filtersChanged);
   clearSearch?.addEventListener("click", () => { if (subjectSearch) subjectSearch.value = ""; filtersChanged(); subjectSearch?.focus(); });
 
-  loadDashboardDocument("academicResults", "2026").then((data) => {
+  loadDashboardDocument("academicResults", dashboardYear).then((data) => {
     if (data?.auditStatus !== "verified" || !Array.isArray(data.records)) throw new Error("Verified academic audit data is unavailable");
     records = normalizeAndDeduplicate(data.records.filter((record) => Object.hasOwn(classLabels, record?.class)
       && typeof record?.subject === "string" && record.subject.trim().toLocaleLowerCase() !== "ss" && record.subject.trim().toLocaleLowerCase() !== "social studies"
