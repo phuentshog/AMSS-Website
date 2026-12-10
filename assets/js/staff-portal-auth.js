@@ -2,6 +2,7 @@ import { auth, changeTeacherPassword, sendPasswordReset, signInTeacher, signOut 
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 const dashboardUrl = "AMSS%20Staff%20Dashboard%202027.html";
+const LAST_ACTIVITY_KEY = "amss-dashboard-last-activity-v1";
 const params = new URLSearchParams(window.location.search);
 const requestedMode = params.get("mode");
 const loginPanel = document.querySelector("#staff-login-panel");
@@ -15,6 +16,7 @@ function showPanel(panel) {
     candidate.hidden = candidate !== panel;
   }
   status.textContent = "";
+  status.classList.remove("is-error");
 }
 
 function describeAuthError(error) {
@@ -55,9 +57,11 @@ document.querySelector("#staff-login-form").addEventListener("submit", async (ev
   const email = form.elements.email.value.trim().toLowerCase();
   const password = form.elements.password.value;
   status.textContent = "Signing in…";
+  status.classList.remove("is-error");
   button.disabled = true;
   try {
     await signInTeacher(email, password);
+    try { window.sessionStorage.setItem(LAST_ACTIVITY_KEY, String(Date.now())); } catch {}
     window.location.replace(dashboardUrl);
   } catch (error) {
     status.textContent = describeAuthError(error);
@@ -134,6 +138,7 @@ document.querySelector("#staff-sign-out")?.addEventListener("click", async () =>
 });
 
 function entryMessage() {
+  if (params.get("reason") === "session-expired") return "Your session has expired due to inactivity. Please log in again.";
   if (params.get("reason") === "expired") return "Your sign-in has expired. Please sign in again.";
   if (params.get("reason") === "required") return "Please sign in to access the staff dashboard.";
   if (params.get("reason") === "session-check") {
@@ -160,6 +165,7 @@ onAuthStateChanged(auth, (user) => {
   else {
     showPanel(loginPanel);
     status.textContent = entryMessage();
+    if (params.get("reason") === "session-expired") status.classList.add("is-error");
   }
 }, (error) => {
   console.error("Firebase authentication state could not be checked.", error);
