@@ -923,14 +923,8 @@ body.staff-dashboard-page[data-auth-state="checking"] {
 }
 
 
-/* Keep the shared theme control available on the sign-in and password pages. */
-.staff-login-page .staff-login-right { position: relative; }
-.staff-login-page .staff-login-right > .theme-toggle {
-  position: absolute;
-  z-index: 2;
-  top: 16px;
-  right: 16px;
-}
+/* The login portal follows the selected theme but has no theme control of its own. */
+.staff-login-page .theme-toggle { display: none !important; }
 
 :root[data-password-mode="false"][data-theme="dark"] {
   --staff-navy:#e8edf7;
@@ -951,4 +945,29 @@ body.staff-dashboard-page[data-auth-state="checking"] {
 }
 :root[data-password-mode="false"][data-theme="dark"] .staff-login-input-wrap input::placeholder {
   color:#8a97b0;
+}
+
+/* Keep typed login values readable in both themes, including browser autofill. */
+:root[data-password-mode="false"] .staff-login-input-wrap input {
+  color:#000;
+  -webkit-text-fill-color:#000;
+  caret-color:#000;
+}
+:root[data-password-mode="false"] .staff-login-input-wrap input:-webkit-autofill,
+:root[data-password-mode="false"] .staff-login-input-wrap input:-webkit-autofill:hover,
+:root[data-password-mode="false"] .staff-login-input-wrap input:-webkit-autofill:focus {
+  -webkit-text-fill-color:#000;
+  caret-color:#000;
+  box-shadow:0 0 0 1000px #fff inset;
+}
+:root[data-password-mode="false"][data-theme="dark"] .staff-login-input-wrap {
+  background:#fff;
+}
+:root[data-password-mode="false"] #staff-auth-message.is-error {
+  margin-top:16px;
+  margin-bottom:4px;
+  color:#b42318;
+  font-size:16px;
+  font-weight:700;
+  line-height:1.5;
 }

@@ -17,7 +17,105 @@ const mainContent = document.querySelector("#main-content");
 const passwordSection = document.querySelector("#staff-password-section");
 const passwordForm = document.querySelector("#dashboard-password-form");
 const passwordMessage = document.querySelector("#dashboard-password-message");
+const INACTIVITY_LIMIT_MS = 30 * 60 * 1000;
+const LAST_ACTIVITY_KEY = "amss-dashboard-last-activity-v1";
+const activityEvents = ["pointerdown", "pointermove", "mousemove", "mousedown", "click", "keydown", "keyup", "touchstart", "touchmove", "wheel", "scroll"];
+let inactivityTimer = null;
+let inactivityExpiring = false;
+let lastActivityAt = 0;
+let lastActivityPersistedAt = 0;
+let activityTrackingStarted = false;
 let savedMainVisibility = null;
+
+function clearInactivityTimer() {
+  if (inactivityTimer !== null) window.clearTimeout(inactivityTimer);
+  inactivityTimer = null;
+}
+
+function clearActivityState() {
+  try { window.sessionStorage.removeItem(LAST_ACTIVITY_KEY); } catch {}
+  lastActivityAt = 0;
+  lastActivityPersistedAt = 0;
+}
+
+async function expireInactivitySession() {
+  if (inactivityExpiring) return;
+  inactivityExpiring = true;
+  clearInactivityTimer();
+  clearActivityState();
+  try {
+    await signOut(auth);
+  } catch (error) {
+    console.error("Firebase inactivity sign-out failed.", error);
+  } finally {
+    window.location.replace("staff-portal.html?reason=session-expired");
+  }
+}
+
+function checkInactivityDeadline() {
+  if (!auth.currentUser || inactivityExpiring || !lastActivityAt) return false;
+  const remaining = INACTIVITY_LIMIT_MS - (Date.now() - lastActivityAt);
+  if (remaining <= 0) {
+    void expireInactivitySession();
+    return false;
+  }
+  clearInactivityTimer();
+  inactivityTimer = window.setTimeout(checkInactivityDeadline, remaining);
+  return true;
+}
+
+function startInactivityTracking() {
+  if (activityTrackingStarted || !auth.currentUser) return;
+  activityTrackingStarted = true;
+  let storedActivity = 0;
+  try { storedActivity = Number(window.sessionStorage.getItem(LAST_ACTIVITY_KEY)); } catch {}
+  const now = Date.now();
+  lastActivityAt = Number.isFinite(storedActivity) && storedActivity > 0 && storedActivity <= now ? storedActivity : now;
+  lastActivityPersistedAt = lastActivityAt;
+  if (!storedActivity) {
+    try { window.sessionStorage.setItem(LAST_ACTIVITY_KEY, String(lastActivityAt)); } catch {}
+  }
+  checkInactivityDeadline();
+}
+
+function recordUserActivity(event) {
+  if (!auth.currentUser || inactivityExpiring || !lastActivityAt) return;
+  const now = Date.now();
+  if (now - lastActivityAt >= INACTIVITY_LIMIT_MS) {
+    void expireInactivitySession();
+    return;
+  }
+  const isMovement = event.type === "pointermove" || event.type === "mousemove";
+  lastActivityAt = now;
+  // Track every movement for an accurate in-memory deadline while limiting
+  // synchronous sessionStorage writes to at most one per second.
+  if (!isMovement || now - lastActivityPersistedAt >= 1000) {
+    lastActivityPersistedAt = now;
+    try { window.sessionStorage.setItem(LAST_ACTIVITY_KEY, String(now)); } catch {}
+    checkInactivityDeadline();
+  }
+}
+
+function persistActivityBeforePageHide() {
+  if (!auth.currentUser || !lastActivityAt) return;
+  lastActivityPersistedAt = lastActivityAt;
+  try { window.sessionStorage.setItem(LAST_ACTIVITY_KEY, String(lastActivityAt)); } catch {}
+}
+
+for (const eventName of activityEvents) {
+  document.addEventListener(eventName, recordUserActivity, { passive: true, capture: true });
+}
+
+function checkAfterReturn() {
+  checkInactivityDeadline();
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") checkAfterReturn();
+});
+window.addEventListener("focus", checkAfterReturn);
+window.addEventListener("pageshow", checkAfterReturn);
+window.addEventListener("pagehide", persistActivityBeforePageHide);
 
 function renderProfile(user) {
   const name = user.displayName?.trim() || "";
@@ -196,9 +294,14 @@ document.querySelector("#staff-auth-logout").addEventListener("click", async () 
 
 onAuthStateChanged(auth, (user) => {
   if (!user) {
+    clearInactivityTimer();
+    clearActivityState();
+    activityTrackingStarted = false;
+    if (inactivityExpiring) return;
     window.location.replace("staff-portal.html?reason=required");
     return;
   }
+  startInactivityTracking();
   renderProfile(user);
   controls.hidden = false;
   failure.hidden = true;

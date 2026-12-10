@@ -1,8 +1,8 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {
-  browserLocalPersistence,
+  browserSessionPersistence,
   EmailAuthProvider,
-  getAuth,
+  initializeAuth,
   reauthenticateWithCredential,
   sendPasswordResetEmail,
   setPersistence,
@@ -22,10 +22,10 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-export const auth = getAuth(app);
+export const auth = initializeAuth(app, { persistence: browserSessionPersistence });
 
 export async function signInTeacher(email, password) {
-  await setPersistence(auth, browserLocalPersistence);
+  await setPersistence(auth, browserSessionPersistence);
   return signInWithEmailAndPassword(auth, email, password);
 }
 
